@@ -5,6 +5,11 @@ setopt auto_pushd
 ### Vim mode
 bindkey -v
 
+### Edit-and-execute command
+autoload -U edit-command-line
+zle -N edit-command-line
+bindkey '^x^e' edit-command-line
+
 
 ### History
 bindkey '^R' history-incremental-search-backward
