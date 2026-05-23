@@ -77,7 +77,7 @@ Plug 'nikvdp/ejs-syntax'
 
 " Markdown
 Plug 'godlygeek/tabular' "| Plug 'plasticboy/vim-markdown'
-Plug 'tpope/vim-markdown'
+Plug 'preservim/vim-markdown'
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app & yarn install'  }
 nnoremap <silent> <Leader>mp :MarkdownPreview<CR>
 " Plug 'jtratner/vim-flavored-markdown'

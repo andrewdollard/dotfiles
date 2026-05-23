@@ -60,7 +60,11 @@ autocmd FileType markdown setlocal formatlistpat=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\
 autocmd Filetype markdown set formatoptions+=ro
 autocmd Filetype markdown set comments=b:*,b:-,b:+,b:1.,n:>
 
-" hi! Alert ctermbg=red guibg=red
+let g:markdown_folding = 1
+set foldmethod=expr
+set foldexpr=MarkdownFold()
+
+" k hi! Alert ctermbg=red guibg=red
 " autocmd FileType markdown Syntax match Alert /QUESTION/
 " autocmd FileType markdown Syntax syn match Alert /CHECKTHIS/
 
