@@ -16,9 +16,6 @@
       "/tmp/**": "allow"
     },
     "bash": {
-      "aws --profile amplify-user *": "deny",
-      "aws --profile pp-dev *": "deny",
-      "aws --profile prod-user *": "deny",
       "aws sts *": "deny",
       "cp ~/.aws/*": "deny",
       "cat ~/.aws/*": "deny"
