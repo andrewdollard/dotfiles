@@ -14,4 +14,22 @@ for file in $(ls -d scripts/*); do
   ln -s "${dotfiles_dir}/${file}" "/usr/local/bin/${base}"
 done
 
+# Harness-agnostic agent config: agents/ is the single source of truth,
+# symlinked into each harness's config location
+agent_links=(
+  "agents/AGENTS.md:${HOME}/.config/opencode/AGENTS.md"
+  "agents/skills:${HOME}/.config/opencode/skills"
+  "opencode/opencode.json:${HOME}/.config/opencode/opencode.json"
+  "agents/AGENTS.md:${HOME}/.claude/CLAUDE.md"
+  "agents/skills:${HOME}/.claude/skills"
+)
+
+for link in "${agent_links[@]}"; do
+  src="${dotfiles_dir}/${link%%:*}"
+  dest="${link#*:}"
+  mkdir -p "$(dirname "$dest")"
+  mv "$dest" "${dest}.old" 2>/dev/null
+  ln -s "$src" "$dest"
+done
+
 vim -c 'PlugInstall' -c 'PlugUpdate' -c 'qa'

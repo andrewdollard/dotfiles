@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "sentry": {
+      "type": "remote",
+      "url": "https://mcp.sentry.dev/mcp"
+    }
+  },
+  "lsp": true,
+  "permission": {
+    "external_directory": {
+      "~/.aws/credentials": "deny",
+      "~/.aws/config": "deny",
+      "~/.aws/**": "deny",
+      "**/.agent/runtime/**": "deny",
+      "/tmp/**": "allow"
+    },
+    "bash": {
+      "aws --profile amplify-user *": "deny",
+      "aws --profile pp-dev *": "deny",
+      "aws --profile prod-user *": "deny",
+      "aws sts *": "deny",
+      "cp ~/.aws/*": "deny",
+      "cat ~/.aws/*": "deny"
+    }
+  }
+}
